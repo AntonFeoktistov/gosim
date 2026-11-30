@@ -32,6 +32,10 @@ func (h *Herbivore) SetHp(newHp int) {
 	h.Hp = newHp
 }
 
+func (h *Herbivore) GetHp() int {
+	return h.Hp
+}
+
 func (h *Herbivore) Target() EntityType {
 	return TypeGrass
 }

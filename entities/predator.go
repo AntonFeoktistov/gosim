@@ -35,3 +35,11 @@ func (p *Predator) GetEnergy() int {
 func (p *Predator) Target() EntityType {
 	return TypeHerbivore
 }
+
+func (p *Predator) SetHp(newHp int) {
+	p.Hp = newHp
+}
+
+func (p *Predator) GetHp() int {
+	return p.Hp
+}

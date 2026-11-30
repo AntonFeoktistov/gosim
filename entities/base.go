@@ -29,8 +29,12 @@ type Creature interface {
 	SetEnergy(newSpeed int)
 	Target() EntityType
 	GetEnergy() int
+	SetHp(newHp int)
+	GetHp() int
 }
 
 type Eatable interface {
+	Occupier
+	GetHp() int
 	SetHp(newHp int)
 }

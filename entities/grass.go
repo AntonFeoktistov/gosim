@@ -24,3 +24,7 @@ func (g *Grass) Pos() position.Position {
 func (g *Grass) SetHp(newHp int) {
 	g.Hp = newHp
 }
+
+func (g *Grass) GetHp() int {
+	return g.Hp
+}
