@@ -40,7 +40,7 @@ func chooseRandomCreatureOrNil(pos position.Position) (entities.Creature, bool) 
 	switch {
 	case n <= 10:
 		return entities.NewHerbivore(pos), true
-	case n <= 20:
+	case n <= 15:
 		return entities.NewPredator(pos), true
 	default:
 		return nil, false

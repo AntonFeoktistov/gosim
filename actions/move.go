@@ -7,6 +7,26 @@ import (
 	"gosim/position"
 )
 
+func MakeMove(fld *field.Field, creature entities.Creature) {
+	for creature.GetEnergy() > 0 && Eat(fld, creature) {
+	}
+
+	if creature.GetEnergy() <= 0 {
+		return
+	}
+
+	targetPos, ok := FindTarget(fld, creature)
+	if !ok {
+		return
+	}
+
+	availableCells := FindAllAvailableCells(fld, creature)
+	closestCell, found := position.FindClosestCell(availableCells, targetPos)
+	if found {
+		MoveCreature(fld, creature, closestCell)
+	}
+}
+
 func MoveCreature(fld *field.Field, creature entities.Creature, newPos position.Position) (bool, error) {
 	if !isCellFreeToMove(fld, newPos) {
 		return false, errors.New("cannot move to this cell")
